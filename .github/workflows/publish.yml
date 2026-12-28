@@ -1,0 +1,95 @@
+# Publish the Python package: TestPyPI first, then PyPI once the trial installs.
+#
+# Runs on the same v* tag as release.yml. Nothing here holds a token: PyPI and
+# TestPyPI each trust this workflow file by name ("trusted publishing"), so
+# renaming the file or the environments breaks publishing until their settings
+# are changed to match. A version can be uploaded once, ever: to fix a bad
+# upload, bump the version.
+name: Publish
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Tag must match pyproject version
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ver="$(python -c 'import tomllib; print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          [ "$tag" = "$ver" ] || { echo "tag v$tag != pyproject $ver" >&2; exit 1; }
+      - run: pipx run build
+      - run: pipx run twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+
+  testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/sideman
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
+        with:
+          repository-url: https://test.pypi.org/legacy/
+
+  # Only sideman comes from TestPyPI. Its dependencies come from PyPI, because
+  # anyone can upload a package called "mcp" to TestPyPI.
+  trial:
+    needs: testpypi
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - name: Install what TestPyPI serves and run it
+        run: |
+          ver="${GITHUB_REF_NAME#v}"
+          for i in $(seq 1 20); do
+            python -m pip download --quiet --no-deps --no-cache-dir -d got \
+              --index-url https://test.pypi.org/simple/ "sideman==$ver" && break
+            echo "not served yet ($i)"; sleep 10
+          done
+          cmp got/*.whl dist/*.whl
+          python -m venv v && v/bin/pip install --quiet got/*.whl
+          [ "$(v/bin/sideman --version)" = "sideman $ver" ]
+          mkdir lib && v/bin/sideman install-live --user-library lib
+          test -f "lib/Remote Scripts/AbletonLOM/handlers.py"
+          v/bin/python -c 'import mcp_server.server'
+
+  pypi:
+    needs: trial
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/sideman
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3

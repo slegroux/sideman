@@ -83,7 +83,9 @@ Quit and reopen Live, pick **AbletonLOM** in **Settings → Link, Tempo & MIDI �
 Control Surface**, restart Claude, and ask "What's in my Set?". If you moved
 your User Library, add `--user-library PATH`. `install-live` never overwrites a
 folder or a working link it didn't make. After updating Sideman
-(`uvx sideman@latest install-live`), restart Live.
+(`uvx sideman@latest install-live`), restart Live. The tools that measure audio
+files need two more packages: register `uvx "sideman[listen]"` in place of
+`uvx sideman`.
 
 **Musicians without uv:** download the `.pkg` from
 [Releases](https://github.com/slegroux/sideman/releases), open it, and follow the
@@ -291,3 +293,5 @@ GPL-3.0-or-later — see [LICENSE](LICENSE). Use it, fork it, ship it; a
 distributed modification stays open. The Remote Script imports Ableton's own
 `_MxDCore` modules at runtime inside Live, as every Remote Script does; nothing
 of Ableton's is in this tree.
+
+<!-- mcp-name: io.github.slegroux/sideman -->
