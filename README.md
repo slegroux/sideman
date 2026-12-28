@@ -72,13 +72,28 @@ where a transaction becomes one Cmd-Z, and where `insert_device`, `insert_chain`
 and `replace_sample` exist. On older Live the same tools reach whatever that
 Live exposes.
 
-**Musicians:** download the `.pkg` from
+**Quick start** (macOS, with [uv](https://docs.astral.sh/uv/) and Claude Code):
+
+```bash
+uvx sideman install-live                                  # copies the Remote Script into Ableton's User Library
+claude mcp add --scope user sideman -- uvx sideman        # registers the server
+```
+
+Quit and reopen Live, pick **AbletonLOM** in **Settings → Link, Tempo & MIDI →
+Control Surface**, restart Claude, and ask "What's in my Set?". If you moved
+your User Library, add `--user-library PATH`. `install-live` never overwrites a
+folder or a working link it didn't make. After updating Sideman
+(`uvx sideman@latest install-live`), restart Live.
+
+**Musicians without uv:** download the `.pkg` from
 [Releases](https://github.com/slegroux/sideman/releases), open it, and follow the
 last screen. It installs into your home folder, needs no password, and brings its
 own Python. It is not yet notarized, so the first time macOS will refuse a
 double-click: right-click the `.pkg` → **Open** → **Open**. On macOS 15 and later
 that prompt is often not offered — open it once, then go to **System Settings →
-Privacy & Security** and click **Open Anyway**. **Developers:** the steps below.
+Privacy & Security** and click **Open Anyway**.
+
+**Developers:** from a checkout, where edits to the Remote Script are live:
 
 ```bash
 git clone <repo> && cd sideman
@@ -204,11 +219,12 @@ does not have while missing eleven it does.
 |---|---|---|
 | `tests/test_mcp.py` | no | MCP layer with a **stubbed socket** — op mapping, optional params, safe destructive defaults, error translation |
 | `tests/test_handlers.py` | no | the **engine** (`handlers.py`) with a stub `Live` module and fake objects — undo classes on every mutating result |
+| `tests/test_cli.py` | no | the `sideman` command — `install-live` against temporary User Libraries |
 | `tests/test_e2e.py` | yes | **MCP layer → socket → Live** — the path Claude actually takes |
 | `tests/test_client.py` | yes | the **Python client** (`sideman.client`) → Live — the surface the tutorial notebook uses |
 | `tests/smoke.py` | yes | engine via a **raw socket** — all 29 engine ops (~70s; loads a real device, imports an audio file, cycles scratch tracks) |
 
-The five cover deliberately different seams: `test_mcp` and `test_handlers` never touch Live,
+The six cover deliberately different seams: `test_mcp`, `test_handlers` and `test_cli` never touch Live,
 `smoke` never loads the MCP layer, `test_client` goes through the Python client,
 and `test_e2e` exercises the MCP layer and Live together.
 
@@ -217,7 +233,7 @@ The Live-dependent suites create a scratch MIDI track (`__lomtest`, or
 all-audio Set. They refuse to delete a track whose
 name changed underneath them, and never touch existing tracks.
 
-CI runs what needs no Live: `test_mcp.py`, `test_handlers.py`, the docs check, the dependency-lock
+CI runs what needs no Live: `test_mcp.py`, `test_handlers.py`, `test_cli.py`, the docs check, the dependency-lock
 check and the coverage harness. A Remote Script cannot be exercised without its
 host, so the other suites are integration by necessity.
 
