@@ -29,6 +29,8 @@ book:
         - CLIENT.md
         - CONVENTIONS.md
   page-navigation: true
+  page-footer:
+    center: 'Sideman, by <a href="https://slegroux.github.io/sisyphe/">Sisyphe</a>'
   # site-url makes Quarto write sitemap.xml and absolute share URLs. The card
   # image is the landing page's; a relative path would resolve per page and
   # break below make/. Each chapter carries its own description.
