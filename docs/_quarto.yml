@@ -54,6 +54,9 @@ format:
     code-fold: false
     code-tools: false
     css: lom-links.css
+    canonical-url: true
+    filters:
+      - seo.lua  # search titles and descriptions; nothing visible
 
 # Never execute on render: the cells talk to a running Ableton Live. Outputs
 # are frozen by the author when a lesson is written, and re-executing the
