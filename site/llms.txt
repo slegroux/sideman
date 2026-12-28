@@ -1,0 +1,90 @@
+# Sideman
+
+> An MCP server that gives Claude and other MCP clients the whole Ableton Live 12 object model:
+> tracks, clips, MIDI notes, devices, parameters, automation and observers. Free, GPL-3.0, by Sisyphe.
+> This page is what an agent needs to install it, find its way around a Live Set and change it safely.
+
+There is no tool per feature. You navigate Live's own object model by path, then get, set or call.
+
+## Install
+
+Needs Ableton Live 12, any edition; 12.4 or later is recommended. The installer is for macOS.
+
+- Musicians: download the `.pkg` from https://github.com/slegroux/sideman/releases and follow its last screen.
+- Developers, from a checkout:
+
+```bash
+git clone https://github.com/slegroux/sideman && cd sideman
+uv venv --python 3.11 .venv
+VIRTUAL_ENV=.venv uv pip install -e . -c constraints.txt
+./scripts/install.sh
+claude mcp add --scope user sideman -- "$PWD/.venv/bin/python" -m mcp_server.server
+```
+
+Restart Live, then choose **AbletonLOM** as a Control Surface in Live's Link, Tempo & MIDI preferences.
+Restart the MCP client. `lom_ping` says whether Live is reachable. Don't use `uv run` in the checkout: it ignores
+`constraints.txt`.
+
+## Paths
+
+Space-separated, zero-indexed, unquoted. Roots: `live_set`, `live_app`, `app_view`.
+
+```
+live_set                                  the Song
+live_set tracks 0                         first track
+live_set tracks 0 mixer_device volume     a DeviceParameter
+live_set tracks 2 clip_slots 0 clip       a Session clip
+live_set tracks 0 arrangement_clips 0     an Arrangement clip
+```
+
+A path is a position, not an identity: move a device and `devices 1` is another device. Resolve it again.
+
+## The loop
+
+1. `lom_search(query="bass")` finds paths by name; `lom_search(type="DeviceParameter")` by type.
+2. `lom_describe(path)` lists properties with values, children, functions, and what is `unavailable` on this object.
+3. `lom_get`, `lom_set` or `lom_call`.
+
+Never guess a member name. `lom_describe` is right for the version of Live that is running.
+
+A new MIDI track with a sound and one note, leaving the user's tracks alone:
+
+```
+lom_call("live_set", "create_midi_track", [-1])      # added last: its result_path is "live_set tracks N"
+browser_load("instruments/Drift", track_index=N)     # N from that path, never a guess
+lom_call("live_set tracks N clip_slots 0", "create_clip", [4.0])
+clip_add_notes("live_set tracks N clip_slots 0 clip",
+               [{"pitch": 60, "start_time": 0, "duration": 1, "velocity": 100}])
+```
+
+## Rules that save a failed call
+
+- MIDI notes: use the `clip_*` tools, not `lom_set`. Pitch 60 is C3; times are in beats.
+- An argument that is a Live object is written `{"__path__": "live_set tracks 3"}`, not as a plain string.
+- Many reads: `lom_get_batch`. Several writes in one undo step: `lom_transaction`. One Cmd-Z on Live 12.4+; on older
+  Live, read the result's `undo` field. A failed transaction does not roll back the steps before it.
+- A list over 64 entries returns only a count. Page it with `offset` and `limit`.
+- Read a parameter's `min` and `max` before writing it. Names change between Live versions, so read those too.
+- A third-party plug-in shows only `Device On` until the user exposes its controls with Live's Configure button.
+- `lom_observe` then `lom_poll_events(since=...)` reports what the user changes by hand.
+
+## Safety
+
+- The Set is the user's live work, often unsaved. Prefer adding to deleting.
+- `delete_*`, `remove_*`, `clear_*` and `crop` refuse to run without `confirm=true`. Ask the user first.
+- Playing or recording makes sound in the user's room. Ask first.
+
+## Docs
+
+- [Agent guide](https://raw.githubusercontent.com/slegroux/sideman/main/skills/sideman/SKILL.md): the full version of this page, with recipes for devices, Drum Racks, locators and mix reports
+- [Tool reference](https://raw.githubusercontent.com/slegroux/sideman/main/docs/TOOLS.md): every tool, with signatures
+- [Conventions](https://raw.githubusercontent.com/slegroux/sideman/main/docs/CONVENTIONS.md): paths, undo, paging, observers
+- [Python client](https://raw.githubusercontent.com/slegroux/sideman/main/docs/CLIENT.md): drive Live from Python with `sideman.Live`
+- [Wire protocol](https://raw.githubusercontent.com/slegroux/sideman/main/docs/PROTOCOL.md): for writing another client
+
+## Optional
+
+- [Start here](https://slegroux.github.io/sideman/learn/make/00-start-here.html): three prompts, ten minutes
+- [Course](https://sideman-course.sideman-course.workers.dev/): a house track in ten lessons
+- [Source](https://github.com/slegroux/sideman)
+- [Roadie](https://slegroux.github.io/roadie/): turns a finished track into a Live Set through Sideman
