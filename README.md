@@ -76,11 +76,12 @@ Live exposes.
 
 ```bash
 uv tool install "sideman[listen] @ git+https://github.com/slegroux/sideman"
-"$(uv tool dir --bin)/sideman" install-live      # copies the Remote Script into Ableton's User Library
+"$(uv tool dir --bin)/sideman" install-live
 claude mcp add --scope user sideman -- "$(uv tool dir --bin)/sideman"
 ```
 
-Quit and reopen Live, pick **AbletonLOM** in **Settings → Link, Tempo & MIDI →
+The second command copies the Remote Script into Ableton's User Library, and the
+third registers the server. Then quit and reopen Live, pick **AbletonLOM** in **Settings → Link, Tempo & MIDI →
 Control Surface**, restart Claude, and ask "What's in my Set?". If you moved
 your User Library, add `--user-library PATH`. `install-live` never overwrites a
 folder or a working link it didn't make. To update, run `uv tool upgrade
