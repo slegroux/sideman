@@ -55,6 +55,8 @@ format:
     code-tools: false
     css: lom-links.css
     canonical-url: true
+    include-in-header:
+      - file: _analytics.html
     filters:
       - seo.lua  # search titles and descriptions; nothing visible
 
