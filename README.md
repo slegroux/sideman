@@ -75,17 +75,17 @@ Live exposes.
 **Quick start** (macOS, with [uv](https://docs.astral.sh/uv/) and Claude Code):
 
 ```bash
-uvx sideman install-live                                  # copies the Remote Script into Ableton's User Library
-claude mcp add --scope user sideman -- uvx sideman        # registers the server
+uv tool install "sideman[listen] @ git+https://github.com/slegroux/sideman"
+"$(uv tool dir --bin)/sideman" install-live      # copies the Remote Script into Ableton's User Library
+claude mcp add --scope user sideman -- "$(uv tool dir --bin)/sideman"
 ```
 
 Quit and reopen Live, pick **AbletonLOM** in **Settings → Link, Tempo & MIDI →
 Control Surface**, restart Claude, and ask "What's in my Set?". If you moved
 your User Library, add `--user-library PATH`. `install-live` never overwrites a
-folder or a working link it didn't make. After updating Sideman
-(`uvx sideman@latest install-live`), restart Live. The tools that measure audio
-files need two more packages: register `uvx "sideman[listen]"` in place of
-`uvx sideman`.
+folder or a working link it didn't make. To update, run `uv tool upgrade
+sideman`, then `install-live` again, and restart Live and Claude. Sideman isn't
+on PyPI yet, so `uvx sideman` and `pip install sideman` don't work.
 
 **Musicians without uv:** download the `.pkg` from
 [Releases](https://github.com/slegroux/sideman/releases), open it, and follow the

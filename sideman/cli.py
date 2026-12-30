@@ -4,8 +4,8 @@
     sideman install-live    copy the Remote Script into Ableton's User Library
 
 install-live copies where scripts/install.sh symlinks. A checkout stays put and
-wants its edits live; a package installed by uvx sits in a cache that can be
-cleaned at any time, and a symlink into it would break Live without a word.
+wants its edits live; an installed package can be upgraded, removed or cleaned
+from a cache at any time, and a symlink into it would break Live without a word.
 """
 from __future__ import annotations
 
@@ -98,7 +98,7 @@ Next:
   1. Quit and reopen Ableton Live.
   2. Settings > Link, Tempo & MIDI > Control Surface > AbletonLOM, in any free slot.
   3. If you haven't yet, register the server with Claude Code, then restart Claude:
-       claude mcp add --scope user sideman -- uvx sideman
+       claude mcp add --scope user sideman -- "$(uv tool dir --bin)/sideman"
 
 Run this again after updating Sideman, so Live gets the matching script."""
 

@@ -601,7 +601,8 @@ def lom_poll_events(since: int | None = None, limit: int = 500,
 # optional `listen` extra and are imported only when a listening tool runs.
 
 LISTEN_HINT = ("the listening tools need the optional `listen` extra (numpy, "
-               "soundfile): pip install 'sideman[listen]', or from a checkout "
+               "soundfile): uv tool install 'sideman[listen] @ "
+               "git+https://github.com/slegroux/sideman', or from a checkout "
                "uv pip install -e '.[listen]'")
 
 
