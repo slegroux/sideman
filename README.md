@@ -23,6 +23,14 @@
   <a href="docs/COVERAGE.md">Coverage</a>
 </p>
 
+<p align="center">
+  <a href="https://slegroux.github.io/sideman/demo.mp4"><img alt="Ableton Live's window: a four-bar loop is built from an empty Set, then a filter sweep is drawn into the bass clip, one step a bar" src="assets/demo.gif" width="830"></a>
+</p>
+
+Ask for a loop, then a filter sweep, and watch both appear in Live. Sideman
+writes real clip automation, and can tell Claude what you change by hand.
+Sped up here: [the full video](https://slegroux.github.io/sideman/demo.mp4) runs 57 seconds.
+
 An **Ableton Live MCP server** with complete Live Object Model coverage.
 
 Every other Ableton MCP server hand-writes one tool per property, so coverage is
@@ -101,9 +109,12 @@ Privacy & Security** and click **Open Anyway**.
 ```bash
 git clone <repo> && cd sideman
 uv venv --python 3.11 .venv
-VIRTUAL_ENV=.venv uv pip install -e . -c constraints.txt   # explicit VIRTUAL_ENV, or uv may target a conda env
-./scripts/install.sh                       # symlinks into Ableton's User Library
+VIRTUAL_ENV=.venv uv pip install -e . -c constraints.txt
+./scripts/install.sh
 ```
+
+`VIRTUAL_ENV` is explicit because `uv` may otherwise target a conda env.
+`install.sh` symlinks the Remote Script into Ableton's User Library.
 
 `constraints.txt` is the lock, and `uv run` does not read it. Run things with
 `.venv/bin/python` or `./scripts/…`, not `uv run`. In this checkout `uv run`

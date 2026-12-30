@@ -58,6 +58,9 @@ replacement = "# Sideman"
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = '(\]\(|href=")((?:docs|skills)/|LICENSE)'
 replacement = '\1https://github.com/slegroux/sideman/blob/main/\2'
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = 'src="assets/'
+replacement = 'src="https://raw.githubusercontent.com/slegroux/sideman/main/assets/'
 
 [tool.ruff.lint]
 # Correctness rules only. The remote script deliberately keeps %-formatting
