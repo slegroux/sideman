@@ -108,15 +108,15 @@ folder or a working link it didn't make. To update, run `uv tool upgrade
 sideman`, then `install-live` again, and restart Live and Claude. Sideman isn't
 on PyPI yet, so `uvx sideman` and `pip install sideman` don't work.
 
-**Musicians without uv:** download the `.pkg` from
+**Mac installer,** if your agent can't run commands or you'd rather not install uv: download the `.pkg` from
 [Releases](https://github.com/slegroux/sideman/releases), open it, and follow the
 last screen. It installs into your home folder, needs no password, and brings its
-own Python. It is not yet notarized, so the first time macOS will refuse a
+own Python, but not the audio analysis tools yet. It is not yet notarized, so the first time macOS will refuse a
 double-click: right-click the `.pkg` → **Open** → **Open**. On macOS 15 and later
 that prompt is often not offered — open it once, then go to **System Settings →
 Privacy & Security** and click **Open Anyway**.
 
-**Developers:** from a checkout, where edits to the Remote Script are live:
+**Developers,** to change the code: from a checkout, where edits to the Remote Script are live:
 
 ```bash
 git clone <repo> && cd sideman

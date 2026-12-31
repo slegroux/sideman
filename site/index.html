@@ -472,6 +472,18 @@
   pre .c { color: var(--ink-3); }
   .ui { color: var(--ink); font-weight: 500; }
 
+  pre.ask { white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 14px; font-size: 1rem; border-color: var(--accent); }
+  .other { margin: 44px 0 14px; }
+  .way { border-top: 1px solid var(--rule-soft); }
+  .way:last-child { border-bottom: 1px solid var(--rule-soft); }
+  .way summary { cursor: pointer; padding-block: 16px; }
+  .way summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .way .t { font-weight: 600; }
+  .way .s { color: var(--ink-2); margin-left: 10px; }
+  .way .in { padding: 4px 0 24px; }
+  .way .in > p { color: var(--ink-2); max-width: 60ch; }
+  .way .in > p + p { margin-top: 12px; }
+
   /* docs strip */
   .docs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .doc {
@@ -808,30 +820,47 @@ function gtag(){dataLayer.push(arguments);}
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Install</p>
-      <h2>Three ways in</h2>
-      <p>Ask your AI agent, download the installer, or build from source. Whichever you pick, you'll restart Live once and your Claude session once.</p>
+      <h2>Ask your agent to set it up</h2>
+      <p>You need a Mac, Ableton Live 12, and Claude Code or another agent that can run commands.</p>
     </div>
 
-    <div class="steps" style="margin-bottom: 40px">
+    <div class="steps">
       <div class="step">
-        <div class="num">&#9654;</div>
+        <div class="num">1</div>
         <div>
-          <h3>Ask your AI agent</h3>
-          <p>Paste this into Claude Code, or another agent that can run commands on your Mac. It needs <a href="https://docs.astral.sh/uv/">uv</a>, and will tell you if that's missing.</p>
-          <pre style="white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 14px">Set up https://github.com/slegroux/sideman for me</pre>
-          <p>It installs everything, then hands you the last two steps: restart Live and pick <span class="ui">AbletonLOM</span> under <span class="ui">Settings → Link, Tempo &amp; MIDI → Control Surface</span>, then restart your agent.</p>
+          <h3>Paste this into your agent</h3>
+          <pre class="ask">Set up https://github.com/slegroux/sideman for me</pre>
+          <p>It installs Sideman and connects it. If you don't have <a href="https://docs.astral.sh/uv/">uv</a>, the free tool it installs with, it asks you first.</p>
         </div>
       </div>
       <div class="step">
-        <div class="num">&#9654;</div>
+        <div class="num">2</div>
         <div>
-          <h3>Musicians: download the installer</h3>
-          <p>Get the <code class="inline">.pkg</code> from the <a href="https://github.com/slegroux/sideman/releases">releases page</a>. It installs into your home folder, needs no password, and brings its own Python. It isn't notarized yet, so the first time macOS will refuse a double-click: <span class="ui">right-click the .pkg → Open → Open</span>. On macOS 15 and later that menu may not appear — open it once, then <span class="ui">System Settings → Privacy &amp; Security → Open Anyway</span>. Then follow the last screen — it ends with the one step no installer can do for you: <span class="ui">Preferences → Link, Tempo &amp; MIDI → Control Surface → AbletonLOM</span>.</p>
+          <h3>Turn it on in Live</h3>
+          <p>Save your Set, then quit and reopen Live. Pick <span class="ui">AbletonLOM</span> in any free slot under <span class="ui">Settings → Link, Tempo &amp; MIDI → Control Surface</span>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <div>
+          <h3>Restart your agent and say something</h3>
+          <p>Try <em>“What's in my Set?”</em> Then start <a href="https://sideman-course.sideman-course.workers.dev/">the free course</a>.</p>
         </div>
       </div>
     </div>
 
-    <p class="eyebrow" style="margin-bottom: 18px">Developers: from source</p>
+    <h3 class="other">Other ways</h3>
+    <details class="way">
+      <summary><span class="t">Mac installer</span> <span class="s">Your agent can't run commands, or you'd rather not install uv</span></summary>
+      <div class="in">
+        <p>Get the <code class="inline">.pkg</code> from the <a href="https://github.com/slegroux/sideman/releases">releases page</a>. It installs into your home folder, needs no password, and brings its own Python. It doesn't include the audio analysis tools yet.</p>
+        <p>It isn't notarized yet, so macOS will refuse a double-click the first time: <span class="ui">right-click the .pkg → Open → Open</span>. On macOS 15 and later that menu may not appear. Open it once, then go to <span class="ui">System Settings → Privacy &amp; Security → Open Anyway</span>.</p>
+        <p>It connects Claude Code for you; any other agent you connect yourself. Follow its last screen, then do steps 2 and 3 above.</p>
+      </div>
+    </details>
+    <details class="way">
+      <summary><span class="t">From source</span> <span class="s">You want to change the code</span></summary>
+      <div class="in">
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
@@ -874,6 +903,8 @@ VIRTUAL_ENV=.venv uv pip install -e .   <span class="c"># explicit, or uv may ta
         </div>
       </div>
     </div>
+      </div>
+    </details>
   </div>
 </section>
 
