@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sideman — Ableton Live MCP server for Claude</title>
-<meta name="description" content="An MCP server that gives Claude the whole of Ableton Live 12 — every track, clip, device and parameter — so it can take on the tedious work while you make the music.">
+<meta name="description" content="You make the music; Claude does the tedious parts in Ableton Live 12. A free ten-lesson course, from an empty Set to a finished track, and the open-source MCP server behind it.">
 <link rel="canonical" href="https://slegroux.github.io/sideman/">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Guide for AI agents">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sideman">
 <meta property="og:url" content="https://slegroux.github.io/sideman/">
 <meta property="og:title" content="Sideman — Ableton Live MCP server for Claude">
-<meta property="og:description" content="You make the music. Claude is your sideman in Ableton Live 12: it takes on the tedious work, on every track, clip and device, and you decide what stays.">
+<meta property="og:description" content="You make the music; Claude does the tedious parts in Ableton Live 12. A free ten-lesson course, from an empty Set to a finished track, and the open-source MCP server behind it.">
 <meta property="og:image" content="https://slegroux.github.io/sideman/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
@@ -20,7 +20,7 @@
 <meta property="og:video:type" content="video/mp4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sideman — Ableton Live MCP server for Claude">
-<meta name="twitter:description" content="You make the music. Claude is your sideman in Ableton Live 12: it takes on the tedious work, on every track, clip and device, and you decide what stays.">
+<meta name="twitter:description" content="You make the music; Claude does the tedious parts in Ableton Live 12. A free ten-lesson course, from an empty Set to a finished track, and the open-source MCP server behind it.">
 <meta name="twitter:image" content="https://slegroux.github.io/sideman/og.jpg">
 <script type="application/ld+json">
 {
@@ -198,7 +198,7 @@
     padding-block: 64px 56px;
   }
   .hero h1 {
-    font-size: clamp(2.6rem, 5.6vw, 4.6rem);
+    font-size: clamp(2.4rem, 4.6vw, 3.7rem);
     margin-top: 14px;
   }
   .hero h1 em {
@@ -353,7 +353,7 @@
   @keyframes pulse { 50% { opacity: 0.35; } }
 
   /* ---------- sections ---------- */
-  section.band { border-top: 1px solid var(--rule); }
+  section.band { border-top: 1px solid var(--rule); scroll-margin-top: 40px; }
   section.band .wrap { padding-block: 64px; }
   .head { display: grid; gap: 14px; margin-bottom: 40px; }
   .head p { color: var(--ink-2); max-width: 58ch; }
@@ -382,6 +382,30 @@
   .xch ul { margin: 0; padding-left: 1.1em; color: var(--ink); }
   .xch li { margin: 4px 0; }
   .xch li code { color: var(--ink-2); }
+
+  /* course */
+  .timeline { margin: 0 0 34px; padding: 18px; background: #EDEDE9; border: 1px solid var(--rule); border-radius: 6px; }
+  .timeline img { display: block; width: 100%; height: auto; }
+  .scroll { overflow-x: auto; }
+  .timeline figcaption { margin-top: 12px; font-size: 0.88rem; color: #5C5C60; }
+  .lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .lessons li { border-top: 1px solid var(--rule-soft); }
+  .lessons a { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding-block: 14px; text-decoration: none; }
+  .lessons a:hover .t { text-decoration: underline; text-underline-offset: 3px; }
+  .lessons .n { grid-row: span 2; font-family: var(--mono); font-size: 0.85rem; line-height: 1.9; color: var(--ink-2); }
+  .lessons .t { font-weight: 600; }
+  .lessons .s { color: var(--ink-2); font-size: 0.95rem; }
+  .aside { margin-top: 18px; color: var(--ink-2); font-size: 0.95rem; }
+
+  /* who does what */
+  .roles { width: 100%; border-collapse: collapse; }
+  .roles th, .roles td { text-align: left; vertical-align: top; padding: 18px 28px 18px 0; border-top: 1px solid var(--rule-soft); width: 44%; }
+  .roles tr:last-child td { border-bottom: 1px solid var(--rule-soft); }
+  .roles thead th { border-top: 0; padding-top: 0; font-family: var(--display); font-size: 1.2rem; }
+  .roles thead th:first-child { color: var(--accent); }
+  .roles td + td { color: var(--ink-2); }
+  .roles .where { width: 12%; padding-right: 0; font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; line-height: 2; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
   /* reasons: a ruled list, not cards */
   .reasons { display: grid; }
@@ -449,7 +473,7 @@
   .ui { color: var(--ink); font-weight: 500; }
 
   /* docs strip */
-  .docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .docs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
   .doc {
     display: block;
     text-decoration: none;
@@ -476,6 +500,7 @@
     .xch .say { border-right: 0; border-bottom: 1px solid var(--rule-soft); }
     .reason { grid-template-columns: 1fr; gap: 10px; }
     .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero h1 { max-width: 14ch; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
@@ -487,6 +512,12 @@
     .spec th { width: 40%; }
     .step { grid-template-columns: 40px minmax(0, 1fr); gap: 12px; }
     .docs { grid-template-columns: 1fr; }
+    nav.links .wide { display: none; }
+    .lessons { grid-template-columns: 1fr; }
+    .timeline { padding: 10px; }
+    .timeline img { width: 620px; max-width: none; }
+    .roles .where { display: none; }
+    .roles th, .roles td { width: 50%; padding-right: 16px; }
   }
   @media (prefers-reduced-motion: reduce) {
     .clip { animation: none; opacity: 1; transform: none; }
@@ -567,12 +598,12 @@ function gtag(){dataLayer.push(arguments);}
   <div class="wrap">
     <a class="wordmark" href="#"><span class="dot" aria-hidden="true"></span>Sideman</a>
     <nav class="links" aria-label="Sections">
-      <a href="#feel">What it feels like</a>
-      <a href="#why">Why this one</a>
+      <a href="#course">Course</a>
+      <a class="wide" href="#roles">Who does what</a>
+      <a class="wide" href="#why">How it works</a>
       <a href="#install">Install</a>
-      <a href="learn/">Learn</a>
-      <a href="https://sideman-course.sideman-course.workers.dev/">Course</a>
-      <a href="https://github.com/slegroux/sideman">GitHub</a>
+      <a href="learn/">Docs</a>
+      <a class="wide" href="https://github.com/slegroux/sideman">GitHub</a>
     </nav>
   </div>
 </header>
@@ -582,16 +613,16 @@ function gtag(){dataLayer.push(arguments);}
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">An MCP server for Ableton Live 12</p>
-      <h1>Say it.<br>It lands <em>in your Set.</em></h1>
-      <p class="lede">You make the music. Claude is your sideman: it takes on the tedious parts — naming, routing, programming, drawing automation — on any track, clip, device or knob in Live. You decide what stays, and ⌘Z takes back what doesn't.</p>
+      <p class="eyebrow">Claude in Ableton Live 12</p>
+      <h1>You make the music. <em>Claude does the tedious parts.</em></h1>
+      <p class="lede">Sideman lets Claude work inside your own Set, while you lead. Learn how in a free course: ten lessons, from an empty Set to a finished track.</p>
       <div class="cta">
-        <a class="btn" href="#install">Get the installer</a>
-        <a class="quiet" href="#feel">See what it feels like</a>
+        <a class="btn" href="https://sideman-course.sideman-course.workers.dev/">Take the free course</a>
+        <a class="quiet" href="#install">Set up Sideman</a>
       </div>
       <dl class="facts">
-        <div><b>983</b> reachable members</div>
-        <div><b>47</b> object types</div>
+        <div><b>10</b> lessons</div>
+        <div><b>5:30</b> finished track</div>
         <div>Live <b>12</b>, any edition</div>
         <div><b>macOS</b></div>
       </dl>
@@ -615,6 +646,58 @@ function gtag(){dataLayer.push(arguments);}
   </div>
 </section>
 
+<section class="band" id="course">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">The free course</p>
+      <h2>One track, start to finish</h2>
+      <p>Melodic house, 122 BPM, F minor. You type what you want in plain words, see what changes in Live, and check it before moving on. No code, and no sign-up to read it.</p>
+    </div>
+    <figure class="timeline">
+      <div class="scroll"><img src="course-timeline.svg" alt="The finished arrangement: intro, build, drop, breakdown, second build, second drop and outro, with the tracks that play in each" loading="lazy" width="848" height="304"></div>
+      <figcaption>The track you build, section by section. Drawn from the Set in lesson 8.</figcaption>
+    </figure>
+    <ol class="lessons">
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/01-orientation"><span class="n">01</span><span class="t">Orientation</span><span class="s">Tempo, key, and a Set you can read.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/02-drums"><span class="n">02</span><span class="t">Drums</span><span class="s">A 909 groove, with swing made by moving notes.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/03-bass"><span class="n">03</span><span class="t">Bass</span><span class="s">Sub and mid around the kick, and your first automation.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/04-harmony"><span class="n">04</span><span class="t">Harmony</span><span class="s">Four chords on a pad, in close voicings.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/05-melody-and-arp"><span class="n">05</span><span class="t">Melody and arp</span><span class="s">A plucked lead with one blue note, and an arp.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/06-sound-design"><span class="n">06</span><span class="t">Sound design</span><span class="s">Racks, macros, sends, and what only you can do.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/07-movement"><span class="n">07</span><span class="t">Movement</span><span class="s">Filter builds, reverb throws, a riser.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/08-arrangement"><span class="n">08</span><span class="t">Arrangement</span><span class="s">The full structure, from intro to outro.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/09-audio"><span class="n">09</span><span class="t">Audio</span><span class="s">A vocal, warped, chopped and placed.</span></a></li>
+        <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/10-mixing"><span class="n">10</span><span class="t">Mixing</span><span class="s">You set faders by ear; Claude balances around them.</span></a></li>
+    </ol>
+    <div class="cta">
+      <a class="btn" href="https://sideman-course.sideman-course.workers.dev/">Take the free course</a>
+      <a class="quiet" href="learn/make/00-start-here.html">Or try three prompts first (10 min)</a>
+    </div>
+    <p class="aside">Programmers get <a href="https://sideman-course.sideman-course.workers.dev/course/lessons/">the same ten lessons as notebooks</a>, with the code behind every step.</p>
+  </div>
+</section>
+
+<section class="band" id="roles">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Who does what</p>
+      <h2>You're the producer</h2>
+      <p>A sideman backs the player. The ideas, the taste and the final say are yours. What Claude makes is ordinary tracks, clips and devices, so you can change every note by hand.</p>
+    </div>
+    <div class="scroll">
+    <table class="roles">
+      <thead><tr><th>You</th><th>Claude</th><th class="where"><span class="vh">In the course</span></th></tr></thead>
+      <tbody>
+        <tr><td>Decide the shape: intro, build, drop, breakdown.</td><td>Lays 152 clips across the seven sections and marks each one.</td><td class="where">Lesson 8</td></tr>
+        <tr><td>Say how the filter should move.</td><td>Finds the right control on the synth and draws the automation.</td><td class="where">Lesson 3</td></tr>
+        <tr><td>Set the drums and bass by ear.</td><td>Notices the faders you moved, and balances the rest around them.</td><td class="where">Lesson 10</td></tr>
+        <tr><td>Map the macros, and choose which plug-in controls to open up.</td><td>Can't do either, so it hands them to you.</td><td class="where">Lesson 6</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="feel">
   <div class="wrap">
     <div class="head">
@@ -624,18 +707,6 @@ function gtag(){dataLayer.push(arguments);}
     </div>
 
     <div class="exchanges">
-      <article class="xch">
-        <div class="say"><span class="who">you</span>Give me a 4-bar house loop. Chords, bass, drums — name the tracks and colour them.</div>
-        <div class="did"><span class="who">in Live</span>
-          <ul>
-            <li>A third MIDI track created; all three named <em>Chords</em>, <em>Bass</em>, <em>Drums</em> and coloured — six writes, <code>one ⌘Z</code></li>
-            <li>Drift loaded from the browser</li>
-            <li>Four-bar clips written — 40 notes, kick on every quarter, hats offbeat with alternating velocity so it breathes</li>
-            <li>Scene 1 fired</li>
-          </ul>
-        </div>
-      </article>
-
       <article class="xch">
         <div class="say"><span class="who">you</span>Open the filter over the loop — closed at the start, wide by bar 4.</div>
         <div class="did"><span class="who">in Live</span>
@@ -656,6 +727,18 @@ function gtag(){dataLayer.push(arguments);}
           </ul>
         </div>
       </article>
+
+      <article class="xch">
+        <div class="say"><span class="who">you</span>Give me a 4-bar house loop to start from. Chords, bass, drums — name the tracks and colour them.</div>
+        <div class="did"><span class="who">in Live</span>
+          <ul>
+            <li>A third MIDI track created; all three named <em>Chords</em>, <em>Bass</em>, <em>Drums</em> and coloured — six writes, <code>one ⌘Z</code></li>
+            <li>Drift loaded from the browser</li>
+            <li>Four-bar clips written — 40 notes, kick on every quarter, hats offbeat with alternating velocity so it breathes</li>
+            <li>Scene 1 fired</li>
+          </ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -663,18 +746,12 @@ function gtag(){dataLayer.push(arguments);}
 <section class="band" id="why">
   <div class="wrap">
     <div class="head">
-      <p class="eyebrow">Why this one</p>
+      <p class="eyebrow">How it works</p>
       <h2>Built on the object model, not a list of commands</h2>
-      <p>Most Ableton MCP servers hand-write a command per feature, so what Claude can reach is whatever someone found time to type. This one exposes Live's own object model — the same contract Max for Live uses — so the whole instrument is in reach.</p>
+      <p>Sideman is an open-source MCP server: the piece that connects Claude to Live. Most Ableton MCP servers hand-write a command per feature, so what Claude can reach is whatever someone found time to type. This one exposes Live's own object model — the same contract Max for Live uses — so the whole instrument is in reach.</p>
     </div>
 
     <div class="reasons">
-      <div class="reason">
-        <h3>You're the producer</h3>
-        <div>
-          <p>A sideman backs the player. The ideas, the taste and the final say are yours; Claude handles the fiddly work around them, or offers a part to react to when you ask. What it makes is ordinary tracks, clips and devices, so you can change every note by hand.</p>
-        </div>
-      </div>
       <div class="reason">
         <h3>Everything, not a menu</h3>
         <div>
@@ -804,13 +881,9 @@ VIRTUAL_ENV=.venv uv pip install -e .   <span class="c"># explicit, or uv may ta
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Go deeper</p>
-      <h2>For the curious and the technical</h2>
+      <h2>Documentation</h2>
     </div>
     <div class="docs">
-      <a class="doc" href="https://sideman-course.sideman-course.workers.dev/">
-        <span class="t">The course</span>
-        <span class="s">A melodic house track from an empty Set in ten lessons — one path for musicians, one for programmers, every number from a real run.</span>
-      </a>
       <a class="doc" href="learn/">
         <span class="t">Learn</span>
         <span class="s">Three prompts, ten minutes: a loop from nothing, automation as a curve, and Claude noticing what you did by hand.</span>

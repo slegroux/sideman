@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 848 304" width="100%" role="img">
+<style>text{font-family:'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, 'Courier New', monospace;fill:#8A8A8E}.lbl{font-size:11px}.tick{font-size:9.5px}.hd{font-size:11px;letter-spacing:.08em}</style>
+<g transform="translate(14,14)">
+<line x1="74.00" y1="32.00" x2="74.00" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="tick" x="78.0" y="28.0" fill="#D9432B">Intro</text>
+<text class="tick" x="78.0" y="42.0">bar 1</text>
+<line x1="213.43" y1="32.00" x2="213.43" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="tick" x="217.4" y="28.0" fill="#D9432B">Build 1</text>
+<text class="tick" x="217.4" y="42.0">bar 33</text>
+<line x1="283.14" y1="32.00" x2="283.14" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="tick" x="287.1" y="28.0" fill="#D9432B">Drop 1</text>
+<text class="tick" x="287.1" y="42.0">bar 49</text>
+<line x1="422.57" y1="32.00" x2="422.57" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="tick" x="426.6" y="28.0" fill="#D9432B">Breakdown</text>
+<text class="tick" x="426.6" y="42.0">bar 81</text>
+<line x1="492.29" y1="32.00" x2="492.29" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="tick" x="496.3" y="28.0" fill="#D9432B">Build 2</text>
+<text class="tick" x="496.3" y="42.0">bar 97</text>
+<line x1="562.00" y1="32.00" x2="562.00" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="tick" x="566.0" y="28.0" fill="#D9432B">Drop 2</text>
+<text class="tick" x="566.0" y="42.0">bar 113</text>
+<line x1="701.43" y1="32.00" x2="701.43" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="tick" x="705.4" y="28.0" fill="#D9432B">Outro</text>
+<text class="tick" x="705.4" y="42.0">bar 145</text>
+<line x1="806.00" y1="32.00" x2="806.00" y2="236.00" stroke="#B9B9B4" stroke-width="1.0" opacity="0.70"/>
+<text class="lbl" x="64.0" y="71.0" text-anchor="end">Drums</text>
+<line x1="74.00" y1="80.00" x2="806.00" y2="80.00" stroke="#B9B9B4" stroke-width="0.6" opacity="0.35"/>
+<rect x="75.50" y="59.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="214.93" y="59.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="284.64" y="59.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="493.79" y="59.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="563.50" y="59.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="702.93" y="59.00" width="101.57" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<text class="lbl" x="64.0" y="97.0" text-anchor="end">Sub</text>
+<line x1="74.00" y1="106.00" x2="806.00" y2="106.00" stroke="#B9B9B4" stroke-width="0.6" opacity="0.35"/>
+<rect x="75.50" y="85.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="214.93" y="85.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="284.64" y="85.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="493.79" y="85.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="563.50" y="85.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<text class="lbl" x="64.0" y="123.0" text-anchor="end">Mid</text>
+<line x1="74.00" y1="132.00" x2="806.00" y2="132.00" stroke="#B9B9B4" stroke-width="0.6" opacity="0.35"/>
+<rect x="284.64" y="111.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="563.50" y="111.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<text class="lbl" x="64.0" y="149.0" text-anchor="end">Pad</text>
+<line x1="74.00" y1="158.00" x2="806.00" y2="158.00" stroke="#B9B9B4" stroke-width="0.6" opacity="0.35"/>
+<rect x="214.93" y="137.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="284.64" y="137.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="424.07" y="137.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="493.79" y="137.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="563.50" y="137.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="702.93" y="137.00" width="101.57" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<text class="lbl" x="64.0" y="175.0" text-anchor="end">Lead</text>
+<line x1="74.00" y1="184.00" x2="806.00" y2="184.00" stroke="#B9B9B4" stroke-width="0.6" opacity="0.35"/>
+<rect x="284.64" y="163.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="424.07" y="163.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="563.50" y="163.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<text class="lbl" x="64.0" y="201.0" text-anchor="end">Arp</text>
+<line x1="74.00" y1="210.00" x2="806.00" y2="210.00" stroke="#B9B9B4" stroke-width="0.6" opacity="0.35"/>
+<rect x="284.64" y="189.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="563.50" y="189.00" width="136.43" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<text class="lbl" x="64.0" y="227.0" text-anchor="end">Noise</text>
+<line x1="74.00" y1="236.00" x2="806.00" y2="236.00" stroke="#B9B9B4" stroke-width="0.6" opacity="0.35"/>
+<rect x="214.93" y="215.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<rect x="493.79" y="215.00" width="66.71" height="16.00" rx="1.5" fill="#D9432B" opacity="0.850"/>
+<text class="tick" x="74.0" y="264.0">152 clips, 7 locators, music ends at bar 168</text>
+</g></svg>

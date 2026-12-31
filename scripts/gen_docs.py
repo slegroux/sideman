@@ -254,8 +254,6 @@ CLAIMS = {
         (r"reachable types / (\d+) members", "member count"),
     ],
     SITE: [
-        (r"<b>(\d+)</b> reachable members", "member count"),
-        (r"<b>(\d+)</b> object types", "type count"),
         (r"\b(\d+) object types and", "type count"),
         (r"and (\d+) reachable members on Live", "member count"),
         (r"reachable members on Live (\d+(?:\.\d+)*)", "census version"),
