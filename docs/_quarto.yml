@@ -29,7 +29,6 @@ book:
         - CONVENTIONS.md
   navbar:
     title: "Sideman"
-    logo: false
     background: light
     search: true
     left:
