@@ -12,6 +12,7 @@
   <img alt="MCP server" src="https://img.shields.io/badge/MCP-server-1F6FEB">
   <img alt="Python 3.11" src="https://img.shields.io/badge/Python-3.11-3776AB">
   <a href="https://slegroux.github.io/sideman/"><img alt="Landing page" src="https://img.shields.io/badge/site-slegroux.github.io%2Fsideman-D9432B"></a>
+  <a href="https://glama.ai/mcp/servers/slegroux/sideman"><img alt="Sideman on Glama: score" src="https://glama.ai/mcp/servers/slegroux/sideman/badges/score.svg"></a>
 </p>
 
 <p align="center">
@@ -203,6 +204,12 @@ after one release that says so.
 
 **Observers report changes *you* make in Live's window**, not only the ones
 Claude made.
+
+## Sideman on Glama
+
+[Sideman's Glama listing](https://glama.ai/mcp/servers/slegroux/sideman) lets you browse all 36 tools and see their
+quality score before you install. You can also open the server in [MCP Inspector](https://glama.ai/mcp/inspector),
+but the tools that control Live only work on a Mac with Ableton Live running.
 
 ## Paths
 
