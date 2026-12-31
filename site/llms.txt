@@ -11,17 +11,18 @@ There is no tool per feature. You navigate Live's own object model by path, then
 Needs Ableton Live 12, any edition; 12.4 or later is recommended. The installer is for macOS.
 
 - Musicians: download the `.pkg` from https://github.com/slegroux/sideman/releases and follow its last screen.
-- Developers, from a checkout:
+- With an AI agent, on a Mac with `uv` (no checkout needed). Full instructions:
+  https://raw.githubusercontent.com/slegroux/sideman/main/AGENTS.md
 
 ```bash
-git clone https://github.com/slegroux/sideman && cd sideman
-uv venv --python 3.11 .venv
-VIRTUAL_ENV=.venv uv pip install -e . -c constraints.txt
-./scripts/install.sh
-claude mcp add --scope user sideman -- "$PWD/.venv/bin/python" -m mcp_server.server
+uv tool install "sideman[listen] @ git+https://github.com/slegroux/sideman"
+"$(uv tool dir --bin)/sideman" install-live
+claude mcp add --scope user sideman -- "$(uv tool dir --bin)/sideman"
 ```
 
-Restart Live, then choose **AbletonLOM** as a Control Surface in Live's Link, Tempo & MIDI preferences.
+- Developers, from a checkout: https://github.com/slegroux/sideman#install
+
+The person then restarts Live (don't quit it for them: they may have unsaved work) and chooses **AbletonLOM** as a Control Surface in Live's Link, Tempo & MIDI preferences.
 Restart the MCP client. `lom_ping` says whether Live is reachable. Don't use `uv run` in the checkout: it ignores
 `constraints.txt`.
 

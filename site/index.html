@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sideman — Ableton Live MCP server for Claude</title>
-<meta name="description" content="An MCP server that gives Claude the whole of Ableton Live 12 — every track, clip, device and parameter — so you can build, tweak and undo by talking.">
+<meta name="description" content="An MCP server that gives Claude the whole of Ableton Live 12 — every track, clip, device and parameter — so it can take on the tedious work while you make the music.">
 <link rel="canonical" href="https://slegroux.github.io/sideman/">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Guide for AI agents">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sideman">
 <meta property="og:url" content="https://slegroux.github.io/sideman/">
 <meta property="og:title" content="Sideman — Ableton Live MCP server for Claude">
-<meta property="og:description" content="Claude gets the whole of Ableton Live 12 — every track, clip, device and knob. Ask for a loop, a sound, a filter sweep. Watch it appear.">
+<meta property="og:description" content="You make the music. Claude is your sideman in Ableton Live 12: it takes on the tedious work, on every track, clip and device, and you decide what stays.">
 <meta property="og:image" content="https://slegroux.github.io/sideman/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="628">
@@ -20,7 +20,7 @@
 <meta property="og:video:type" content="video/mp4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sideman — Ableton Live MCP server for Claude">
-<meta name="twitter:description" content="Claude gets the whole of Ableton Live 12 — every track, clip, device and knob. Ask for a loop, a sound, a filter sweep. Watch it appear.">
+<meta name="twitter:description" content="You make the music. Claude is your sideman in Ableton Live 12: it takes on the tedious work, on every track, clip and device, and you decide what stays.">
 <meta name="twitter:image" content="https://slegroux.github.io/sideman/og.jpg">
 <script type="application/ld+json">
 {
@@ -584,7 +584,7 @@ function gtag(){dataLayer.push(arguments);}
     <div>
       <p class="eyebrow">An MCP server for Ableton Live 12</p>
       <h1>Say it.<br>It lands <em>in your Set.</em></h1>
-      <p class="lede">Claude gets the whole of Live — every track, clip, device and knob — not a menu of twenty commands. Ask for a loop, a sound, a filter sweep. Watch it appear. Press ⌘Z if you hate it.</p>
+      <p class="lede">You make the music. Claude is your sideman: it takes on the tedious parts — naming, routing, programming, drawing automation — on any track, clip, device or knob in Live. You decide what stays, and ⌘Z takes back what doesn't.</p>
       <div class="cta">
         <a class="btn" href="#install">Get the installer</a>
         <a class="quiet" href="#feel">See what it feels like</a>
@@ -670,6 +670,12 @@ function gtag(){dataLayer.push(arguments);}
 
     <div class="reasons">
       <div class="reason">
+        <h3>You're the producer</h3>
+        <div>
+          <p>A sideman backs the player. The ideas, the taste and the final say are yours; Claude handles the fiddly work around them, or offers a part to react to when you ask. What it makes is ordinary tracks, clips and devices, so you can change every note by hand.</p>
+        </div>
+      </div>
+      <div class="reason">
         <h3>Everything, not a menu</h3>
         <div>
           <p>47 object types and 983 reachable members on Live 12.4.6 — every parameter on every native device, every clip property, every mixer control, measured against a running Live rather than counted from a README.</p>
@@ -725,11 +731,20 @@ function gtag(){dataLayer.push(arguments);}
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Install</p>
-      <h2>Two ways in</h2>
-      <p>Musicians: one download. Developers: five steps. Either way you'll restart Live once and your Claude session once.</p>
+      <h2>Three ways in</h2>
+      <p>Ask your AI agent, download the installer, or build from source. Whichever you pick, you'll restart Live once and your Claude session once.</p>
     </div>
 
     <div class="steps" style="margin-bottom: 40px">
+      <div class="step">
+        <div class="num">&#9654;</div>
+        <div>
+          <h3>Ask your AI agent</h3>
+          <p>Paste this into Claude Code, or another agent that can run commands on your Mac. It needs <a href="https://docs.astral.sh/uv/">uv</a>, and will tell you if that's missing.</p>
+          <pre style="white-space: pre-wrap; overflow-wrap: anywhere; margin-bottom: 14px">Set up https://github.com/slegroux/sideman for me</pre>
+          <p>It installs everything, then hands you the last two steps: restart Live and pick <span class="ui">AbletonLOM</span> under <span class="ui">Settings → Link, Tempo &amp; MIDI → Control Surface</span>, then restart your agent.</p>
+        </div>
+      </div>
       <div class="step">
         <div class="num">&#9654;</div>
         <div>

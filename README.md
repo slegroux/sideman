@@ -31,7 +31,11 @@ Ask for a loop, then a filter sweep, and watch both appear in Live. Sideman
 writes real clip automation, and can tell Claude what you change by hand.
 Sped up here: [the full video](https://slegroux.github.io/sideman/demo.mp4) runs 57 seconds.
 
-An **Ableton Live MCP server** with complete Live Object Model coverage.
+**You make the music; Claude is your sideman.** It takes on the tedious parts, such as naming, routing,
+programming and drawing automation, and offers a part when you ask for one. The ideas and the final say
+stay yours, and everything it makes is an ordinary track, clip or device you can edit by hand.
+
+Sideman is an **Ableton Live MCP server** with complete Live Object Model coverage.
 
 Most Ableton MCP servers hand-write a tool per feature, so what they reach
 depends on what someone has written so far. This one exposes the
@@ -80,7 +84,14 @@ where a transaction becomes one Cmd-Z, and where `insert_device`, `insert_chain`
 and `replace_sample` exist. On older Live the same tools reach whatever that
 Live exposes.
 
-**Quick start** (macOS, with [uv](https://docs.astral.sh/uv/) and Claude Code):
+**Easiest:** tell Claude Code, or another AI agent that can run commands on your Mac:
+
+> Set up https://github.com/slegroux/sideman for me
+
+It runs the commands below ([AGENTS.md](AGENTS.md) has its instructions), then tells you the two steps only you
+can do: turn Sideman on in Live's settings, and restart your agent.
+
+**By hand** (macOS, with [uv](https://docs.astral.sh/uv/) and Claude Code):
 
 ```bash
 uv tool install "sideman[listen] @ git+https://github.com/slegroux/sideman"

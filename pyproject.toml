@@ -56,7 +56,7 @@ path = "README.md"
 pattern = '(?s)\A<p align="center">.*?</p>'
 replacement = "# Sideman"
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
-pattern = '(\]\(|href=")((?:docs|skills)/|LICENSE)'
+pattern = '(\]\(|href=")((?:docs|skills)/|LICENSE|AGENTS\.md)'
 replacement = '\1https://github.com/slegroux/sideman/blob/main/\2'
 [[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
 pattern = 'src="assets/'
