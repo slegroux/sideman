@@ -389,6 +389,16 @@
   .timeline img { display: block; width: 100%; height: auto; }
   .scroll { overflow-x: auto; }
   .timeline figcaption { margin-top: 12px; font-size: 0.88rem; color: #5C5C60; }
+  .path { list-style: none; margin: 0 0 34px; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .path a { display: grid; grid-template-columns: 34px minmax(0, 1fr); height: 100%; align-content: start; padding: 16px 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: 6px; text-decoration: none; }
+  .path a:hover { border-color: var(--ink-3); }
+  .path .n { grid-row: span 2; font-family: var(--display); font-weight: 800; font-size: 1.3rem; line-height: 1.2; color: var(--accent); }
+  .path .t { font-weight: 600; }
+  .path .s { color: var(--ink-2); font-size: 0.95rem; }
+  .needs { margin-top: 18px; max-width: 48ch; font-size: 0.95rem; color: var(--ink-2); }
+  .help { margin: 0; }
+  .help dt { font-weight: 600; padding-top: 14px; border-top: 1px solid var(--rule-soft); }
+  .help dd { margin: 4px 0 14px; color: var(--ink-2); max-width: 60ch; }
   .lessons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
   .lessons li { border-top: 1px solid var(--rule-soft); }
   .lessons a { display: grid; grid-template-columns: 34px minmax(0, 1fr); padding-block: 14px; text-decoration: none; }
@@ -514,6 +524,7 @@
     .reason { grid-template-columns: 1fr; gap: 10px; }
     .docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hero h1 { max-width: 14ch; }
+    .path { grid-template-columns: 1fr; }
   }
   @media (max-width: 520px) {
     body { font-size: 16px; }
@@ -611,10 +622,10 @@ function gtag(){dataLayer.push(arguments);}
   <div class="wrap">
     <a class="wordmark" href="#"><span class="dot" aria-hidden="true"></span>Sideman</a>
     <nav class="links" aria-label="Sections">
-      <a href="#course">Course</a>
-      <a class="wide" href="#roles">Who does what</a>
+      <a href="#install">Set up</a>
+      <a class="wide" href="learn/make/00-start-here.html">Start here</a>
+      <a href="#course">Lessons</a>
       <a class="wide" href="#why">How it works</a>
-      <a href="#install">Install</a>
       <a href="learn/">Docs</a>
       <a class="wide" href="https://github.com/slegroux/sideman">GitHub</a>
     </nav>
@@ -630,9 +641,10 @@ function gtag(){dataLayer.push(arguments);}
       <h1>You make the music. <em>Claude does the tedious parts.</em></h1>
       <p class="lede">Sideman lets Claude work inside your own Set, while you lead. Learn how in a free course: ten lessons, from an empty Set to a finished track.</p>
       <div class="cta">
-        <a class="btn" href="https://sideman-course.sideman-course.workers.dev/">Take the free course</a>
+        <a class="btn" href="#course">Start the free course</a>
         <a class="quiet" href="#install">Set up Sideman</a>
       </div>
+      <p class="needs">You need a Mac, Ableton Live 12 and <a href="https://code.claude.com/docs/en/desktop">Claude Code</a>, which comes with paid Claude plans, not the free one. Sideman and the course are free.</p>
       <dl class="facts">
         <div><b>10</b> lessons</div>
         <div><b>5:30</b> finished track</div>
@@ -664,8 +676,13 @@ function gtag(){dataLayer.push(arguments);}
     <div class="head">
       <p class="eyebrow">The free course</p>
       <h2>One track, start to finish</h2>
-      <p>Melodic house, 122 BPM, F minor. You type what you want in plain words, see what changes in Live, and check it before moving on. No code, and no sign-up to read it.</p>
+      <p>Melodic house, 122 BPM, F minor. You type what you want in plain words, see what changes in Live, then listen and decide what stays. No code.</p>
     </div>
+    <ol class="path">
+      <li><a href="#install"><span class="n">1</span><span class="t">Set up</span><span class="s">One sentence to Claude, then two steps in Live.</span></a></li>
+      <li><a href="learn/make/00-start-here.html"><span class="n">2</span><span class="t">Start here</span><span class="s">Three things to say. Ten minutes.</span></a></li>
+      <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/01-orientation"><span class="n">3</span><span class="t">Ten lessons</span><span class="s">One Set, saved as you go, up to the finished track.</span></a></li>
+    </ol>
     <figure class="timeline">
       <div class="scroll"><img src="course-timeline.svg" alt="The finished arrangement: intro, build, drop, breakdown, second build, second drop and outro, with the tracks that play in each" loading="lazy" width="848" height="304"></div>
       <figcaption>The track you build, section by section. Drawn from the Set in lesson 8.</figcaption>
@@ -683,8 +700,8 @@ function gtag(){dataLayer.push(arguments);}
         <li><a href="https://sideman-course.sideman-course.workers.dev/course/make/10-mixing"><span class="n">10</span><span class="t">Mixing</span><span class="s">You set faders by ear; Claude balances around them.</span></a></li>
     </ol>
     <div class="cta">
-      <a class="btn" href="https://sideman-course.sideman-course.workers.dev/">Take the free course</a>
-      <a class="quiet" href="learn/make/00-start-here.html">Or try three prompts first (10 min)</a>
+      <a class="btn" href="#install">Set up Sideman</a>
+      <a class="quiet" href="learn/make/00-start-here.html">Already set up? Start here</a>
     </div>
     <p class="aside">Programmers get <a href="https://sideman-course.sideman-course.workers.dev/course/lessons/">the same ten lessons as notebooks</a>, with the code behind every step.</p>
   </div>
@@ -822,46 +839,58 @@ function gtag(){dataLayer.push(arguments);}
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Install</p>
-      <h2>Ask your agent to set it up</h2>
-      <p>You need a Mac, Ableton Live 12, and Claude Code or another agent that can run commands.</p>
+      <h2>Ask Claude to set it up</h2>
+      <p>You need a Mac, Ableton Live 12 and Claude Code. Claude Code comes with paid Claude plans, not the free one. You don't need a terminal: open the <a href="https://code.claude.com/docs/en/desktop">Claude desktop app</a>, click <span class="ui">Code</span>, choose any folder, and type there.</p>
     </div>
 
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
         <div>
-          <h3>Paste this into your agent</h3>
+          <h3>Paste this into Claude Code</h3>
           <pre class="ask">Set up https://github.com/slegroux/sideman for me</pre>
-          <p>It installs Sideman and connects it. If you don't have <a href="https://docs.astral.sh/uv/">uv</a>, the free tool it installs with, it asks you first.</p>
+          <p>Claude installs Sideman and connects it. If you don't have <a href="https://docs.astral.sh/uv/">uv</a>, the free tool it installs with, it asks you first.</p>
         </div>
       </div>
       <div class="step">
         <div class="num">2</div>
         <div>
           <h3>Turn it on in Live</h3>
-          <p>Save your Set, then quit and reopen Live. Pick <span class="ui">AbletonLOM</span> in any free slot under <span class="ui">Settings → Link, Tempo &amp; MIDI → Control Surface</span>.</p>
+          <p>Save your Set, then quit and reopen Live. Pick <span class="ui">AbletonLOM</span> in any free slot under <span class="ui">Settings → Link, Tempo &amp; MIDI → Control Surface</span>. That is Sideman's name in Live's list.</p>
         </div>
       </div>
       <div class="step">
         <div class="num">3</div>
         <div>
-          <h3>Restart your agent and say something</h3>
-          <p>Try <em>“What's in my Set?”</em> Then start <a href="https://sideman-course.sideman-course.workers.dev/">the free course</a>.</p>
+          <h3>Restart Claude and say something</h3>
+          <p>Start a new Claude Code session and ask <em>“What's in my Set?”</em> If it lists your tracks, you're ready: <a href="learn/make/00-start-here.html">start here</a>.</p>
         </div>
       </div>
     </div>
 
-    <h3 class="other">Other ways</h3>
+    <h3 class="other" id="help">If it doesn't work</h3>
+    <dl class="help">
+      <dt>AbletonLOM isn't in Live's list</dt>
+      <dd>Quit Live completely and reopen it. Live only looks for new scripts when it starts. If you moved Live's User Library, tell Claude where it is.</dd>
+      <dt>Claude says it has no Ableton tools</dt>
+      <dd>Start a new Claude Code session. Tools only load when a session starts.</dd>
+      <dt>Claude can't reach Live</dt>
+      <dd>Check that Live is open and AbletonLOM is still chosen as a Control Surface. The slot sometimes empties after a restart.</dd>
+      <dt>Still stuck</dt>
+      <dd>Ask Claude: <em>“Run lom_ping and tell me what it means.”</em> Or <a href="https://github.com/slegroux/sideman/issues">report it on GitHub</a>, with what Claude said.</dd>
+    </dl>
+
+    <h3 class="other">Other ways to install</h3>
     <details class="way">
-      <summary><span class="t">Mac installer</span> <span class="s">Your agent can't run commands, or you'd rather not install uv</span></summary>
+      <summary><span class="t">Mac installer</span> <span class="s">You have Claude Code, but you'd rather not install uv</span></summary>
       <div class="in">
         <p>Get the <code class="inline">.pkg</code> from the <a href="https://github.com/slegroux/sideman/releases">releases page</a>. It installs into your home folder, needs no password, and brings its own Python. It doesn't include the audio analysis tools yet.</p>
         <p>It isn't notarized yet, so macOS will refuse a double-click the first time: <span class="ui">right-click the .pkg → Open → Open</span>. On macOS 15 and later that menu may not appear. Open it once, then go to <span class="ui">System Settings → Privacy &amp; Security → Open Anyway</span>.</p>
-        <p>It connects Claude Code for you; any other agent you connect yourself. Follow its last screen, then do steps 2 and 3 above.</p>
+        <p>It connects Claude Code only if the <code class="inline">claude</code> command is on your Mac. If you use just the desktop app, use the sentence above instead. Follow the installer's last screen, then do steps 2 and 3.</p>
       </div>
     </details>
     <details class="way">
-      <summary><span class="t">From source</span> <span class="s">You want to change the code</span></summary>
+      <summary><span class="t">From source</span> <span class="s">You want to change the code, or use another MCP client</span></summary>
       <div class="in">
     <div class="steps">
       <div class="step">
@@ -914,16 +943,16 @@ VIRTUAL_ENV=.venv uv pip install -e .   <span class="c"># explicit, or uv may ta
   <div class="wrap">
     <div class="head">
       <p class="eyebrow">Go deeper</p>
-      <h2>Documentation</h2>
+      <h2>For programmers</h2>
     </div>
     <div class="docs">
-      <a class="doc" href="learn/">
-        <span class="t">Learn</span>
-        <span class="s">Three prompts, ten minutes: a loop from nothing, automation as a curve, and Claude noticing what you did by hand.</span>
+      <a class="doc" href="learn/tutorial.html">
+        <span class="t">Python notebook</span>
+        <span class="s">The 4-bar loop from Start here, driven from Python.</span>
       </a>
       <a class="doc" href="https://github.com/slegroux/sideman/blob/main/docs/TUTORIAL.md">
-        <span class="t">docs/TUTORIAL.md</span>
-        <span class="s">Build a 4-bar house loop from an empty Set. Ten minutes.</span>
+        <span class="t">What Claude sends</span>
+        <span class="s">The same loop as the tool calls behind it, one by one.</span>
       </a>
       <a class="doc" href="learn/TOOLS.html">
         <span class="t">Tool reference</span>

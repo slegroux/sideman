@@ -87,6 +87,6 @@ clip_add_notes("live_set tracks N clip_slots 0 clip",
 ## Optional
 
 - [Start here](https://slegroux.github.io/sideman/learn/make/00-start-here.html): three prompts, ten minutes
-- [Course](https://sideman-course.sideman-course.workers.dev/): a house track in ten lessons
+- [Course](https://sideman-course.sideman-course.workers.dev/course/): a house track in ten lessons
 - [Source](https://github.com/slegroux/sideman)
 - [Roadie](https://slegroux.github.io/roadie/): turns a finished track into a Live Set through Sideman

@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://slegroux.github.io/sideman/">Landing page</a> ·
-  <a href="https://sideman-course.sideman-course.workers.dev/">Course</a> ·
+  <a href="https://sideman-course.sideman-course.workers.dev/course/">Course</a> ·
   <a href="docs/TUTORIAL.md">Tutorial</a> ·
   <a href="docs/TOOLS.md">Tools</a> ·
   <a href="docs/PROTOCOL.md">Protocol</a> ·
@@ -44,8 +44,9 @@ Live Object Model itself — the same generic `path` / `get` / `set` / `call`
 contract Max for Live's `live.object` uses — so any property Live has is
 reachable without shipping new code.
 
-- **[docs/TUTORIAL.md](docs/TUTORIAL.md)** — build a 4-bar house loop from an empty Set. **Start here.**
-- **[The course](https://sideman-course.sideman-course.workers.dev/)** — a melodic house track from an empty Set in ten lessons; one path for musicians (prompts only), one for programmers (executed notebooks).
+- **[Start here](https://slegroux.github.io/sideman/learn/make/00-start-here.html)** — three things to say to Claude, in ten minutes. No code.
+- **[docs/TUTORIAL.md](docs/TUTORIAL.md)** — a 4-bar house loop as the tool calls Claude sends, one by one
+- **[The free course](https://sideman-course.sideman-course.workers.dev/course/)** — a melodic house track from an empty Set in ten lessons, by talking to Claude; also as notebooks for programmers
 - **[docs/TOOLS.md](docs/TOOLS.md)** — all 36 tools with signatures (generated)
 - **[docs/PROTOCOL.md](docs/PROTOCOL.md)** — wire protocol, threading contract, how to add an op
 - **[docs/CLIENT.md](docs/CLIENT.md)** — the `sideman.Live` Python client, method by method (generated)
@@ -108,7 +109,7 @@ folder or a working link it didn't make. To update, run `uv tool upgrade
 sideman`, then `install-live` again, and restart Live and Claude. Sideman isn't
 on PyPI yet, so `uvx sideman` and `pip install sideman` don't work.
 
-**Mac installer,** if your agent can't run commands or you'd rather not install uv: download the `.pkg` from
+**Mac installer,** if you have Claude Code but would rather not install uv: download the `.pkg` from
 [Releases](https://github.com/slegroux/sideman/releases), open it, and follow the
 last screen. It installs into your home folder, needs no password, and brings its
 own Python, but not the audio analysis tools yet. It is not yet notarized, so the first time macOS will refuse a

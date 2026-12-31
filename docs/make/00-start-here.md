@@ -1,14 +1,16 @@
 ---
 pagetitle: "Control Ableton Live with Claude: start here"
-description: "Three prompts, ten minutes: Claude builds a house loop in Ableton Live from nothing, writes a filter sweep as automation, and notices what you changed by hand."
+description: "Three things to say to Claude, in ten minutes: start a house loop in Ableton Live, open a filter over it, and have Claude notice what you changed by hand."
 ---
 
 # Start here: three things to say
 
-You need Live open on a new Set (⌘N), Claude Code with Sideman installed, and
-ten minutes. Type each of these, wait for Claude to finish, and watch Live.
+Ten minutes, before the first lesson. You need Sideman
+[set up](https://slegroux.github.io/sideman/#install) and Live open on a new
+Set (⌘N). Type each of these to Claude Code, wait for it to finish, and watch
+Live. Your loop won't match anyone else's, and it doesn't have to.
 
-## 1. A loop from nothing
+## 1. Something to start from
 
 > Give me a 4-bar house loop at 122 BPM: three MIDI tracks named Chords, Bass
 > and Drums, coloured differently. Drift on Chords and Bass, a 909 kit on
@@ -16,34 +18,52 @@ ten minutes. Type each of these, wait for Claude to finish, and watch Live.
 > scene 1.
 
 **What happens in Live:** three coloured tracks appear, instruments load from
-the browser, three clips land in scene 1, the transport starts. Claude will
-tell you what it wrote — how many notes, which kit.
+the browser, and three clips land in scene 1 and play. Claude tells you what
+it wrote.
 
-**Check:** press ⌘Z once. The three track names and colours go together,
-because Claude set them as one undo step. Press ⌘⇧Z to get them back.
+**Your call:** listen. What would you change first? Open a clip and move a note
+by hand, or say it: *"make the bass simpler"*.
 
-## 2. Automation, not a knob
+**Check:** ask *"make all three tracks grey, in one undo"*, then press ⌘Z
+once. The three colours come back together.
 
-> Open the bass filter over the loop — closed at the start, wide open by bar
-> 4 — as clip automation, and show me the envelope.
+## 2. A movement you can see
 
-**What happens in Live:** the Clip View switches to the Envelopes tab on the
-bass clip, labelled *Drift / LP Freq / Automation*, and a four-step staircase
-is drawn — one step per bar. The bass opens up as the loop plays.
+> Open the bass filter over the loop, closed at the start and wide open by bar
+> 4, as clip automation. Then tell me the steps you wrote.
 
-**Check:** ask *"what's the envelope on the bass clip?"* — Claude reads it
-back from Live rather than from memory.
+**What happens in Live:** open the bass clip and its Envelopes tab. Under
+*Drift / LP Freq* there is a rising staircase, and the bass gets brighter as
+the loop plays.
 
-## 3. It saw what you did
+**Your call:** too much, too soon? Say so: *"start opening it at bar 3"*.
 
-Drag the Chords fader down by hand while the loop plays. Then:
+## 3. It can see what you do
 
-> I just moved something on the mixer — what changed?
+Claude only notices what it has been asked to watch, so ask first:
 
-**What happens in Live:** nothing — that's the point. Claude names the track
-and the move, because it watches the Set, not only its own actions.
+> Watch the mixer faders, and tell me when you're ready.
+
+Now drag the Chords fader down by hand. Then:
+
+> What did I just move?
+
+**What happens:** Claude names the track and where you left the fader. It
+won't interrupt you while you work; it looks when you ask.
 
 **Check:** move a different fader and ask again.
 
-That is the whole idea. The ten lessons that follow build a full track the
-same way: you say it, it lands in your Set, and you can always check.
+## Next: the ten lessons
+
+That is the whole idea. You say what you want, it lands in your Set, and you
+decide what stays. This loop was only for practice, so you can close it without
+saving. The lessons build a full track the same way.
+
+[Start lesson 1](https://sideman-course.sideman-course.workers.dev/course/make/01-orientation){.btn .btn-primary}
+[See all ten](https://sideman-course.sideman-course.workers.dev/course/){.btn .btn-outline-secondary}
+
+Something not working? Try [these fixes](https://slegroux.github.io/sideman/#help).
+
+```{=html}
+<style>.nav-page-next{display:none}</style>
+```

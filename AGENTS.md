@@ -2,7 +2,7 @@
 
 ## "Set up Sideman for me"
 
-Sideman lets an MCP client control Ableton Live 12. Setup is three commands you run and two steps only the
+Sideman lets an MCP client control Ableton Live 12. Setup is a few commands you run and two steps only the
 person can do. Someone who asks for this wants to use Sideman, not develop it: skip the developer steps, the
 tests and the clone, unless they say they want to change the code.
 
@@ -25,17 +25,27 @@ tests and the clone, unless they say they want to change the code.
    claude mcp get sideman
    ```
 
-   The second command should say it is connected; "Not checked" only means this folder isn't trusted yet. It
+   If `claude` isn't found, you may be running in the Claude desktop app, which keeps its own copy: use
+   `"$CLAUDE_CODE_EXECPATH"` in place of `claude`. The second command should say it is connected; "Not checked" only means this folder isn't trusted yet. It
    checks the server, not Live. If a server called `sideman`
    already exists, show them what it points to before replacing it. In any other MCP client, add a stdio server
    whose command is the full path that `echo "$(uv tool dir --bin)/sideman"` prints, with no arguments.
-4. **Hand over.** Don't quit Live yourself: they may have unsaved work. Tell them to:
+4. **Add the skill**, which teaches Claude Code how to address things in Live. Skip this if
+   `~/.claude/skills/sideman` already exists:
+
+   ```bash
+   mkdir -p ~/.claude/skills/sideman
+   curl -fsSL https://raw.githubusercontent.com/slegroux/sideman/main/skills/sideman/SKILL.md -o ~/.claude/skills/sideman/SKILL.md
+   ```
+5. **Hand over.** Don't quit Live yourself: they may have unsaved work. Tell them to:
    - save their Set, quit and reopen Ableton Live, then choose **AbletonLOM** in any free slot under
      **Settings → Link, Tempo & MIDI → Control Surface**;
-   - restart this client, then ask "What's in my Set?"
+   - restart this client, then ask "What's in my Set?";
+   - then follow https://slegroux.github.io/sideman/learn/make/00-start-here.html, ten minutes and no code.
 
 If that question fails later, call `lom_ping`: it says whether Live is reachable. To update, run
-`uv tool upgrade sideman`, then `install-live` again, and restart Live and the client.
+`uv tool upgrade sideman`, then `install-live` again and step 4's `curl` line (unless that folder is a link), and
+restart Live and the client.
 
 ## Using Sideman
 

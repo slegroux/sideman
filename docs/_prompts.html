@@ -1,0 +1,24 @@
+<!-- Lesson prompts: the block quotes you type to Claude. Darker than Quarto's default, with a copy button. -->
+<style>
+main blockquote.blockquote{color:#1f1f22;background:#f4f4f1;border-left:3px solid #c93a24;padding:.8rem 1rem;position:relative}
+main blockquote p{color:inherit;margin:0;padding-right:4.5rem}
+main blockquote button{position:absolute;top:.6rem;right:.6rem;min-height:32px;padding:0 .7rem;font:500 .85rem system-ui,sans-serif;color:#1f1f22;background:#fff;border:1px solid #767676;border-radius:4px;cursor:pointer}
+</style>
+<script>
+document.querySelectorAll("main blockquote").forEach(function (q) {
+  var text = q.innerText.trim().replace(/\s+/g, " "), b = document.createElement("button");
+  b.type = "button"; b.textContent = "Copy"; b.setAttribute("aria-label", "Copy this prompt");
+  function say(s) { b.textContent = s; setTimeout(function () { b.textContent = "Copy"; }, 2500); }
+  // Where the clipboard is blocked, select the prompt and copy it the old way.
+  function byHand() {
+    var r = document.createRange(), s = getSelection();
+    r.selectNodeContents(q); r.setEndBefore(b); s.removeAllRanges(); s.addRange(r);
+    var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+    say(ok ? "Copied" : "Press \u2318C");
+  }
+  b.onclick = function () {
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { say("Copied"); }, byHand); else byHand();
+  };
+  q.appendChild(b);
+});
+</script>

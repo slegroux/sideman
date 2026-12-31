@@ -1,25 +1,26 @@
 ---
-pagetitle: "Learn to control Ableton Live with Claude"
-description: "Learn Sideman, the Ableton Live MCP server for Claude: build a loop by talking in ten minutes, drive Live from Python, then the tool reference and wire protocol."
+pagetitle: "Sideman docs: control Ableton Live with Claude or from Python"
+description: "Docs for Sideman, the Ableton Live MCP server for Claude: start by talking to Claude, then the Python notebook, tool reference, client and wire protocol."
 ---
 
-# Learn
+# Docs
 
-Sideman is an Ableton Live MCP server: you describe what you want, Claude
-does it in your Set, and you can always check. Two ways in:
+**Making music?** You don't need anything on this page. Begin with
+[Start here](make/00-start-here.html), three things to say in ten minutes, then
+the [ten lessons](https://sideman-course.sideman-course.workers.dev/course/).
 
-- **[Start here](make/00-start-here.html)** — three prompts, ten minutes, a
-  loop from nothing, automation as a curve, and Claude noticing what you did
-  by hand.
-- **[The tutorial](tutorial.html)** — the same loop driven from a Python
-  notebook, for readers who want to see the calls.
+**Programming?** Sideman is an Ableton Live MCP server, and everything Claude
+does with it you can do from Python:
 
-Then **Reference**, for when you are past the first loop: the
-[tools](TOOLS.html) Claude has, the [wire protocol](PROTOCOL.html) underneath
-them, the [Python client](CLIENT.html) for notebooks and scripts, and the
-[conventions](CONVENTIONS.html) they all share — paths, undo, observers, and
-the places Live behaves differently from how it reads.
+- [The loop in a notebook](tutorial.html): Start here's loop, driven from Python.
+- [The ten lessons as notebooks](https://sideman-course.sideman-course.workers.dev/course/lessons/):
+  the same track, with the call behind every step.
+- [Tools](TOOLS.html): everything Claude can call, with signatures.
+- [Python client](CLIENT.html), for notebooks and scripts.
+- [Conventions](CONVENTIONS.html): paths, undo, observers, and the places Live
+  behaves differently from how it reads.
+- [Wire protocol](PROTOCOL.html): what goes over the socket.
 
-The full course — *Make a track with Claude*, ten lessons that build a
-melodic house track from an empty Set, and *Under the hood*, the same
-lessons as executed notebooks — is a separate publication.
+```{=html}
+<style>#title-block-header{display:none}</style>
+```
