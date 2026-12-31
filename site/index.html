@@ -653,7 +653,6 @@ function gtag(){dataLayer.push(arguments);}
           <ul>
             <li>Observers were already watching: tempo 123.5 → 122.5 → 123.5 …, and a fader on track 1 moved to 0.72</li>
             <li>Those exact events are in the tutorial — a human dragging Live's tempo while it was being written</li>
-            <li>Nothing else in the field sees this.</li>
           </ul>
         </div>
       </article>
@@ -666,20 +665,20 @@ function gtag(){dataLayer.push(arguments);}
     <div class="head">
       <p class="eyebrow">Why this one</p>
       <h2>Built on the object model, not a list of commands</h2>
-      <p>Every other Ableton MCP server hand-writes one command per feature, so what Claude can reach is whatever someone found time to type. This one exposes Live's own object model — the same contract Max for Live uses — so the whole instrument is in reach.</p>
+      <p>Most Ableton MCP servers hand-write a command per feature, so what Claude can reach is whatever someone found time to type. This one exposes Live's own object model — the same contract Max for Live uses — so the whole instrument is in reach.</p>
     </div>
 
     <div class="reasons">
       <div class="reason">
         <h3>Everything, not a menu</h3>
         <div>
-          <p>47 object types and 983 reachable members on Live 12.4.6 — every parameter on every native device, every clip property, every mixer control, measured against a running Live rather than counted from a README. The largest command-list server stops at 128.</p>
+          <p>47 object types and 983 reachable members on Live 12.4.6 — every parameter on every native device, every clip property, every mixer control, measured against a running Live rather than counted from a README.</p>
         </div>
       </div>
       <div class="reason">
         <h3>It sees what you do</h3>
         <div>
-          <p>Nudge a fader, rename a track, drop a clip — in Live, with your hands — and Claude knows. Nothing else in the field reports changes you make by hand — the rest only know what they changed themselves.</p>
+          <p>Nudge a fader, rename a track, drop a clip — in Live, with your hands — and Claude can tell. Ask it to watch something, and it reads back the changes you made by hand, not only its own.</p>
         </div>
       </div>
       <div class="reason">
@@ -689,9 +688,9 @@ function gtag(){dataLayer.push(arguments);}
         </div>
       </div>
       <div class="reason">
-        <h3>It asks before it deletes</h3>
+        <h3>It checks before it deletes</h3>
         <div>
-          <p>Anything that removes, clears or crops refuses to run until it's confirmed. Your Set isn't in version control; the server behaves like it knows that.</p>
+          <p>Deleting a track, clip or device is refused unless Claude names what it's removing or explicitly confirms. Three edits inside a clip skip that check for now: removing notes, clearing automation and replacing warp markers.</p>
         </div>
       </div>
       <div class="reason">

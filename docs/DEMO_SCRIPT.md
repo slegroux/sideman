@@ -49,8 +49,8 @@ tracks, three clips appear in scene 1, transport starts.
 On screen: `lom_search(type="DeviceParameter")` finding **LP Freq** (Drift
 does not call it Cutoff), `clip_envelope_insert_step` ×4 (0.35 → 0.5 →
 0.72 → 0.95, one per bar), then the Clip View switched to the Envelopes tab
-with *Drift / LP Freq / Automation* and the staircase drawn. This is the beat
-no other Ableton MCP server can do; hold on it a moment.
+with *Drift / LP Freq / Automation* and the staircase drawn. Hold on
+this beat a moment.
 
 ### Beat 3 — it saw what you did (~20 s)
 

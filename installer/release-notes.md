@@ -5,7 +5,7 @@ An Ableton Live MCP server with complete Live Object Model coverage — 47 types
 **What sets it apart**
 
 - Clip automation envelopes — write a filter sweep as automation, not just set a knob (the Max for Live object model cannot reach these)
-- Observers — it sees changes you make by hand in Live's GUI; none of the servers measured in docs/COVERAGE.md report them
+- Observers — it sees changes you make by hand in Live's GUI
 - Every Live 12 edition — a Remote Script, no Max for Live, no Suite requirement
 - Real undo steps; destructive calls guarded behind `confirm=true`
 

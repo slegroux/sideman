@@ -1,8 +1,7 @@
 """AbletonLOM MCP server - generic Live Object Model access.
 
-Unlike every other Ableton MCP server, this does not hand-wrap individual
-properties. It exposes the Live Object Model itself, so any property Live has
-is reachable without shipping new code.
+It does not hand-wrap individual properties. It exposes the Live Object Model
+itself, so any property Live has is reachable without shipping new code.
 """
 from __future__ import annotations
 

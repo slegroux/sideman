@@ -71,7 +71,7 @@ clip_add_notes("live_set tracks N clip_slots 0 clip",
 ## Safety
 
 - The Set is the user's live work, often unsaved. Prefer adding to deleting.
-- `delete_*`, `remove_*`, `clear_*` and `crop` refuse to run without `confirm=true`. Ask the user first.
+- `delete_*`, `remove_*`, `clear_*` and `crop` refuse to run through `lom_call` unless `expect` names the target or `confirm=true`. `clip_remove_notes`, `clip_envelope_clear` and `clip_set_warp_markers` skip this check. Ask the user first.
 - Playing or recording makes sound in the user's room. Ask first.
 
 ## Docs

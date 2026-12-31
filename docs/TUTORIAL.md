@@ -241,7 +241,7 @@ rolling.
 
 ## 9. Watch what the user does
 
-This is the part no other Ableton MCP server does. `lom_observe` reports
+`lom_observe` reports
 changes **including ones made by hand in Live's GUI**:
 
 ```

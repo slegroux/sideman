@@ -33,8 +33,8 @@ Sped up here: [the full video](https://slegroux.github.io/sideman/demo.mp4) runs
 
 An **Ableton Live MCP server** with complete Live Object Model coverage.
 
-Every other Ableton MCP server hand-writes one tool per property, so coverage is
-bounded by human labour and goes stale each Live release. This one exposes the
+Most Ableton MCP servers hand-write a tool per feature, so what they reach
+depends on what someone has written so far. This one exposes the
 Live Object Model itself — the same generic `path` / `get` / `set` / `call`
 contract Max for Live's `live.object` uses — so any property Live has is
 reachable without shipping new code.
@@ -190,8 +190,8 @@ profile, there called `session_compare`) lives in [Roadie](https://github.com/sl
 nothing from Roadie. Register both servers. Those four still work here for now and will be removed from Sideman
 after one release that says so.
 
-**Observers are unique to this server.** Nothing else in the field reports
-changes *the user* makes in the GUI.
+**Observers report changes *you* make in Live's window**, not only the ones
+Claude made.
 
 ## Paths
 
@@ -219,7 +219,9 @@ Live those automatable parameters can need extra Cmd-Z, and the result's
 `undo` field says so.
 
 **Destructive calls are guarded.** Anything named `delete_*`, `remove_*` or
-`clear_*`, plus `crop`, refuses to run unless `confirm=true`. Derived from a
+`clear_*`, plus `crop`, refuses to run through `lom_call` unless `expect` names
+the target or `confirm=true`. `clip_remove_notes`, `clip_envelope_clear` and
+`clip_set_warp_markers` skip this check for now. Derived from a
 pattern, not a hand-kept list — the list had drifted, guarding two names Live 12
 does not have while missing eleven it does.
 
